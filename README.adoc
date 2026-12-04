@@ -1,8 +1,48 @@
 
-= SCP-Q-FORMATTER
+= SCP-Q-FORMATTER =
 
-== 概要
+== 概要 ==
 
 問答部門にて作成されたクイズを、茜刺財団新聞用のhtml構文へ変換するプログラムです。
 決まった構文によって記述されたテキストを、htmlとJavaScriptに変換します。生成されたテキストはそのままwikidotで機能します。
+
+== Install ==
+
+=== for Mac, Windows, Linux ===
+
+link:https://github.com/Yukko31415/scp-q-formatter/releases[releases]
+にビルド済みバイナリがあるので、それをダウンロードしてください。 +
+ダウンロードした `.zip` ファイルを解凍し、実行ファイルを起動します。
+
+=== build from source ===
+
+ソースからビルドするには、
+link:https://www.sbcl.org[`sbcl（Steel Bank Common Lisp）`] 、
+link:https://github.com/ocicl/ocicl[`ocicl（OCI system for Common Lisp）`] が必要です。
+
+リポジトリにある `justfile` からビルドする際は、更に
+link:https://github.com/casey/just.git[`just`] 、
+link:https://github.com/fare/cl-launch.git[`cl-launch`] が必要です。
+
+==== via justfile ====
+
+[source, cmd]
+.Install
+----
+just make
+----
+`ocicl` がインストールされている場合、自動で依存関係がインストールされ、その後に `cl-launch` がビルドを行います。
+
+
+
+== 使用方法 ==
+
+実行ファイルを直接起動してください。 +
+コマンドラインが開き、
+[source, cmd]
+----
+ファイルパスを入力: 
+----
+と出るので、生成元のテキストデータが存在するファイルパスを入力してください。 +
+変換後、生成元のテキストデータが存在するディレクトリに、 `name_formatted.txt` というファイルが生成されれば成功です。
 
