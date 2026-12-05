@@ -1,10 +1,10 @@
 
 [arg("client", long="client")]
 [arg("port", long="port")]
-exec port="4005" client="sly":
+exec port="4005" client="slime":
     sbcl --noinform --eval '(asdf:load-system :scp-q-formatter)' \
-         --eval '(asdf:load-system :{{ if client == "slime" { "swank" } else { "slynk" } }})' \
-    	 --eval '({{ if client == "slime" { "swank" } else { "slynk" } }}:create-server :port {{ port }} :dont-close t)'
+         --eval '(asdf:load-system :{{ if client == "sly" { "slynk" } else { "swank" } }})' \
+    	 --eval '({{ if client == "sly" { "slynk" } else { "swank" } }}:create-server :port {{ port }} :dont-close t)'
 
 app := justfile_directory()
 make:
