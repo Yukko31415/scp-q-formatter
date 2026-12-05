@@ -75,7 +75,8 @@
 	    "</head>"
 	    "<body>")))
 
-(defparameter *tail*
+
+(defparameter *footer*
   (format nil "~{~A~^~%~}"
 	  '("</body>"
 	    "</html>"
@@ -367,7 +368,7 @@
 	    :do (with-slots (question-number ans-number option-length) question
 		  (make-true-or-false-string question-number ans-number option-length stream))
 	    :finally (format stream "~A" *js-end*))
-      (format stream "~A" *tail*)))
+      (format stream "~A" *footer*)))
   (quit))
 
 
