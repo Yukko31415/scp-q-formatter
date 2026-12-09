@@ -14,7 +14,7 @@
   :components
   ((:module "src"
     :components ((:file "package")
-		 (:file "erroes")
+		 (:file "error")
 		 (:file "core")))))
 
 
