@@ -1,6 +1,7 @@
 alexandria, ghcr.io/ocicl/alexandria@sha256:e433c2e076ed3bcf8641b97b00192680db2201d305efac9293539dee88c7fbf7, alexandria-20240503-8514d8e/alexandria.asd
 asdf, ghcr.io/ocicl/asdf@sha256:c31bc0ad720d484b6e4eb1a94bfea1a1fcaa431e0104349811ee721d2e0709ed, asdf-3.3.7/asdf.asd
 asdf-driver, ghcr.io/ocicl/asdf@sha256:c31bc0ad720d484b6e4eb1a94bfea1a1fcaa431e0104349811ee721d2e0709ed, asdf-3.3.7/uiop/asdf-driver.asd
+asdf-package-system, ghcr.io/ocicl/asdf-package-system@sha256:dfacc260786f4e9e2aa13a797a7b326b58e08ea5db778421a9985b9c67362df1, asdf-package-system-20240503-61776f2/asdf-package-system.asd
 asdf-tools, ghcr.io/ocicl/asdf@sha256:c31bc0ad720d484b6e4eb1a94bfea1a1fcaa431e0104349811ee721d2e0709ed, asdf-3.3.7/tools/asdf-tools.asd
 bordeaux-threads, ghcr.io/ocicl/bordeaux-threads@sha256:bbb32afe3987e102149cc019f4f7366a05f7a37d1503f5f86a27745e671c320a, bordeaux-threads-0.9.4/bordeaux-threads.asd
 cl-ppcre, ghcr.io/ocicl/cl-ppcre@sha256:bf073924cf4fd5957a4fd961a95d446ed0e53fa32a5002cbd2d52182874f45e5, cl-ppcre-20250606-a2ea581/cl-ppcre.asd
@@ -77,3 +78,4 @@ uiop, ghcr.io/ocicl/asdf@sha256:c31bc0ad720d484b6e4eb1a94bfea1a1fcaa431e01043498
 undefined-variables-throttled, ghcr.io/ocicl/asdf@sha256:c31bc0ad720d484b6e4eb1a94bfea1a1fcaa431e0104349811ee721d2e0709ed, asdf-3.3.7/test/undefined-variables-throttled.asd
 which-asd, ghcr.io/ocicl/asdf@sha256:c31bc0ad720d484b6e4eb1a94bfea1a1fcaa431e0104349811ee721d2e0709ed, asdf-3.3.7/test/sources/which-asd.asd
 which-asd2, ghcr.io/ocicl/asdf@sha256:c31bc0ad720d484b6e4eb1a94bfea1a1fcaa431e0104349811ee721d2e0709ed, asdf-3.3.7/test/sources/b/which-asd2.asd
+yacc, git+https://github.com/jech/cl-yacc.git@d02b6eacf21e1576a084c5f7ed2c238d901b3df9, cl-yacc-d02b6ea/yacc.asd

@@ -1,9 +1,5 @@
 
-(uiop:define-package #:scp-q-formatter/tests
-  (:use #:parachute #:cl-sls)
-  (:local-nicknames (#:main #:scp-q-formatter)))
-
-(in-package #:scp-q-formatter/tests)
+(in-package #:scp-q-formatter+t//main)
 
 
 (define-test header

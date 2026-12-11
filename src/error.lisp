@@ -1,5 +1,5 @@
 
-(in-package #:scp-q-formatter/errors)
+(in-package #:scp-q-formatter/error)
 
 
 (define-condition question-parse-time-error (error)
