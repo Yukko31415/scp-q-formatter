@@ -15,10 +15,11 @@
   ((:module "src"
     :components ((:file "package")
 		 (:file "error")
+		 (:file "generator")
 		 (:file "core")))))
 
 
-(asdf:defsystem #:scp-q-formatter/tests
+(asdf:defsystem #:scp-q-formatter/test
   :depends-on (:scp-q-formatter :parachute)
   :serial t
   :perform (test-op (op c)
