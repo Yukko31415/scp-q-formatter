@@ -7,5 +7,10 @@
 
 (uiop:define-package scp-q-formatter+t//main
     (:nicknames scp-q-formatter+t)
-    (:use parachute cl-sls)
-  (:local-nicknames (main scp-q-formatter)))
+  (:use try cl-sls)
+  (:local-nicknames (generator scp-q-formatter//generator))
+  (:export main))
+
+
+
+

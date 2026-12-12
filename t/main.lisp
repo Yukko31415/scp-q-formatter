@@ -2,38 +2,69 @@
 (in-package #:scp-q-formatter+t//main)
 
 
-(define-test header
-    (is string=? main::*header*
-	(format nil "~{~A~%~}~%"
-		'("[[include component:coltop show=▶ クイズ|hide=▲ 閉じる]]"
-		  "[[html]]"
-		  "<!DOCTYPE html>"
-		  "<html>"
-		  "<head>"
-		  "  <meta content=\"width=device-width,initial-scale=1.0\" name=\"viewport\">"
-		  "  <style>"
-		  "    @import url(\"https://d3g0gp89917ko0.cloudfront.net/v--291054f06006/common--theme/base/css/style.css\");"
-		  "    @import url(\"https://scp-jp.wdfiles.com/local--code/component%3Atheme/2\");"
-		  "  </style>"
-		  "  <title>問答部門からの挑戦状</title>"
-		  "</head>"
-		  "<body>"))))
+(deftest header ()
+  (is (string=? generator:*header*
+                (format nil "~{~A~%~}~%"
+                        '("[[include component:coltop show=▶ クイズ|hide=▲ 閉じる]]"
+                          "[[html]]"
+                          "<!DOCTYPE html>"
+                          "<html>"
+                          "<head>"
+                          "  <meta content=\"width=device-width,initial-scale=1.0\" name=\"viewport\">"
+                          "  <style>"
+                          "    @import url(\"https://d3g0gp89917ko0.cloudfront.net/v--291054f06006/common--theme/base/css/style.css\");"
+                          "    @import url(\"https://scp-jp.wdfiles.com/local--code/component%3Atheme/2\");"
+                          "  </style>"
+                          "  <title>問答部門からの挑戦状</title>"
+                          "</head>"
+                          "<body>")))))
 
-(define-test footer
-    (is string=? main::*footer*
-	(format nil "~{~A~^~%~}"
-		'("</body>"
-		  "</html>"
-		  "[[/html]]"
-		  "[[include component:colend hide=▲ クイズを閉じる]]"))))
+(deftest footer ()
+  (is (string=? generator:*footer*
+                (format nil "~{~A~^~%~}"
+                        '("</body>"
+                          "</html>"
+                          "[[/html]]"
+                          "[[include component:colend hide=▲ クイズを閉じる]]")))))
 
-(define-test js-start
-  (is string=? main::*js-start*
-      (format nil "<script type=\"text/javascript\">~%~%")))
+(deftest js-start ()
+  (is (string=? generator:*js-start*
+                (format nil "<script type=\"text/javascript\">~%~%"))))
 
-(define-test js-end
-    (is string=? main::*js-end*
-	(format nil "</script>~%~%")))
+(deftest js-end ()
+  (is (string=? generator:*js-end*
+                (format nil "</script>~%~%"))))
+
+
+
+
+
+(deftest test-all ()
+  ;; Bind *PACKAGE* so that names of tests printed have package names,
+  ;; and M-. works on them in Slime.
+  (let ((*package* (find-package :common-lisp))
+        (*print-case* :upcase)
+        (*print-indentation* 2)
+        (*print-duration* nil)
+        (*print-compactly* nil)
+        (*print-parent* t)
+        (*print-backtrace* t)
+        (*defer-describe* nil)
+        (*rerun-context* nil))))
+
+
+(defun main (&key (debug nil) (print 'unexpected) (describe 'unexpected))
+  (let ((try::*allow-nested-try* t)
+        ;; Bind *PACKAGE* so that names of tests printed have package
+        ;; names, and M-. works on them in Slime.
+        (*package* (find-package :common-lisp))
+        (*print-compactly* t)
+        (*print-parent* nil)
+        (*defer-describe* t))
+    (warn-on-tests-not-run ((find-package :<%= @ app-name %>+t))
+      (print (try 'test-all :debug debug :print print :describe describe)))))
+
+
 
 
 

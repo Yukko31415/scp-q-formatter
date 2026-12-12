@@ -1,5 +1,5 @@
 
-(in-package #:scp-q-formatter/generator)
+(in-package #:scp-q-formatter//generator)
 
 
 
