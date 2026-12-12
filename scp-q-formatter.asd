@@ -1,20 +1,25 @@
 
 
 (asdf:defsystem :scp-q-formatter
-  :version    (:read-file-form "VERSION.txt")
-  :author     "Yukko"
-  :license    "CC0"
-  :depends-on (:alexandria :cl-scheme-like-syntax)
-  :description     "SCP財団問答部門のモック作成を簡単にするスクリプト"
+  :description "SCP財団問答部門のモック作成を簡単にするスクリプト"
+  :version     (:read-file-form "VERSION.txt")
+  :author      "Yukko31415"
+  :license     "CC0"
+  :in-order-to     ((test-op (test-op :scp-q-formatter+t)))
   :build-operation "program-op"
   :entry-point     "scp-q-formatter:main"
-  :in-order-to     ((test-op (test-op "scp-q-formatter+t")))
+  :depends-on      (:alexandria :cl-scheme-like-syntax)
+  :serial t
   :components
   ((:module "core"
     :components ((:file "package")
 		 (:file "error")
 		 (:file "generator")
 		 (:file "main")))))
+
+#+sb-core-compression
+(defmethod asdf:perform ((o asdf:image-op) (c asdf:system))
+  (uiop:dump-image (asdf:output-file o c) :executable t :compression t))
 
 
 
