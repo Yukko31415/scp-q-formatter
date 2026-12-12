@@ -1,7 +1,7 @@
 
 
 
-(in-package #:scp-q-formatter)
+(in-package #:scp-q-formatter//main)
 
 
 
