@@ -1,3 +1,4 @@
+set indentation := "  "
 
 [arg("client", long="client")]
 [arg("port", long="port")]
@@ -12,6 +13,7 @@ app := justfile_directory()
 make:
     ocicl install
     sbcl --non-interactive --no-userinit --no-sysinit \
+         --eval '(require :asdf)' \
          --eval '(asdf:initialize-source-registry \
                    (list :source-registry (list :directory #P"{{ app }}") :inherit-configuration))' \
          --eval  '(asdf:make :scp-q-formatter)'
@@ -19,6 +21,7 @@ make:
 test:
     ocicl install
     sbcl --non-interactive --no-userinit --no-sysinit \
+         --eval '(require :asdf)' \
          --eval '(asdf:initialize-source-registry \
                    (list :source-registry (list :directory #P"{{ app }}") :inherit-configuration))' \
-         --eval  '(asdf:make :scp-q-formatter)'
+         --eval  '(asdf:test-system :scp-q-formatter)'
