@@ -36,6 +36,12 @@
                 (format nil "</script>~%~%"))))
 
 
+(deftest constant-check ()
+  (header)
+  (footer)
+  (js-start)
+  (js-end))
+
 
 
 
@@ -50,10 +56,11 @@
         (*print-parent* t)
         (*print-backtrace* t)
         (*defer-describe* nil)
-        (*rerun-context* nil))))
+        (*rerun-context* nil))
+    (constant-check)))
 
 
-(defun main (&key (debug nil) (print 'unexpected) (describe 'unexpected))
+(defun test (&key (debug nil) (print 'unexpected) (describe 'unexpected))
   (let ((try::*allow-nested-try* t)
         ;; Bind *PACKAGE* so that names of tests printed have package
         ;; names, and M-. works on them in Slime.
@@ -61,9 +68,8 @@
         (*print-compactly* t)
         (*print-parent* nil)
         (*defer-describe* t))
-    (warn-on-tests-not-run ((find-package :<%= @ app-name %>+t))
+    (warn-on-tests-not-run ((find-package :scp-q-formatter+t))
       (print (try 'test-all :debug debug :print print :describe describe)))))
-
 
 
 
