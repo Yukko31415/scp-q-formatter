@@ -2,10 +2,12 @@
 
 (uiop:define-package #:scp-q-formatter//package
     (:use #:cl))
-(in-package #:scp-q-formatter//package)
+(in-package scp-q-formatter//package)
 
+;;;; ----
+;; impl
 
-(uiop:define-package scp-q-formatter//error
+(uiop:define-package scp-q-formatter//error.impl
     (:use cl-sls)
   (:mix #:cl-sls #:uiop #:alexandria)
   (:export #:invalid-answer-number
@@ -14,19 +16,27 @@
 	   #:too-few-options
 	   #:unmatch-question-number))
 
-(uiop:define-package scp-q-formatter//generator
+(uiop:define-package scp-q-formatter//class.impl
     (:use cl-sls)
   (:mix #:cl-sls #:uiop #:alexandria)
+  (:export #:do-options #:make-options #:make-question))
+
+(uiop:define-package scp-q-formatter//generator.impl
+    (:use cl-sls)
+  (:mix #:cl-sls #:uiop #:alexandria)
+  (:mix scp-q-formatter//class.impl)
   (:export #:*header*
 	   #:*footer*
 	   #:*js-start*
 	   #:*js-end*))
 
+;;;; ----
+;; main
 
 (uiop:define-package scp-q-formatter//main
     (:nicknames scp-q-formatter)
   (:use #:cl-sls)
-  (:mix #:cl-sls #:uiop #:alexandria
-	scp-q-formatter//error
-	scp-q-formatter//generator)
+  (:mix #:cl-sls #:uiop #:alexandria)
+  (:mix scp-q-formatter//error.impl
+	scp-q-formatter//generator.impl)
   (:export #:main))

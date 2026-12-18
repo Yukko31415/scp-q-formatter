@@ -4,7 +4,7 @@
 
 (deftest header ()
   (is (string=? generator:*header*
-                (format nil "~{~A~%~}~%"
+                (format nil "~{~A~^~%~}"
                         '("[[include component:coltop show=▶ クイズ|hide=▲ 閉じる]]"
                           "[[html]]"
                           "<!DOCTYPE html>"
