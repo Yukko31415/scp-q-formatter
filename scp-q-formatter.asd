@@ -13,17 +13,15 @@
   :components
   ((:module "core"
     :components ((:file "package")
-		 (:file "error")
-		 (:file "generator")
+                 (:module "impl"
+                  :components ((:file "error")
+                               (:file "class")
+                               (:file "generator")))
 		 (:file "main")))))
 
 #+sb-core-compression
 (defmethod asdf:perform ((o asdf:image-op) (c asdf:system))
   (uiop:dump-image (asdf:output-file o c) :executable t :compression t))
-
-
-
-
 
 
 
