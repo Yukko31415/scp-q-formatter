@@ -1,0 +1,247 @@
+[[include component:coltop show=▶ クイズ|hide=▲ 閉じる]]
+[[html]]
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport">
+  <style>
+    @import url("https://d3g0gp89917ko0.cloudfront.net/v--291054f06006/common--theme/base/css/style.css");
+    @import url("https://scp-jp.wdfiles.com/local--code/component%3Atheme/2");
+  </style>
+  <title>問答部門からの挑戦状</title>
+</head>
+<body>
+
+<p><b>問1:</b> 「SCP-001-JP - アースリングス」において、SCP-001-JPを構成する大多数の物質はどの元素を主体としているでしょう？</p>
+    <form id="quiz1" name="quiz1">
+         <input name="answer" type="radio" value="1"> アルミニウム<br>
+         <input name="answer" type="radio" value="2"> ケイ素<br>
+         <input name="answer" type="radio" value="3"> カルシウム<br>
+         <input name="answer" type="radio" value="4"> ゲルマニウム<br>
+        <br>
+        <input onclick="TrueOrFalse(1)" type="button" value="解答する">
+    </form>
+<p id="ans1">〔解答はここに表示されます〕</p>
+
+<p><b>問2:</b> 「SCP-3801-JP - おっぱいのんで、ねんねしな」において、アルバートが飼育していたヨリックはどの動物でしょう？</p>
+    <form id="quiz2" name="quiz2">
+         <input name="answer" type="radio" value="1"> イエイヌ<br>
+         <input name="answer" type="radio" value="2"> ラット<br>
+         <input name="answer" type="radio" value="3"> ニワトリ<br>
+         <input name="answer" type="radio" value="4"> キンギョ<br>
+        <br>
+        <input onclick="TrueOrFalse(2)" type="button" value="解答する">
+    </form>
+<p id="ans2">〔解答はここに表示されます〕</p>
+
+<p><b>問3:</b> 「SCP-3155-JP - 黒魔術的サラミメソッド、または定期購読週刊<ruby>禍神<rt>マガジン</rt></ruby>」において、SCP-3155-JP事象と関連する要素として挙げられて<b>いない</b>のはどれでしょう？</p>
+    <form id="quiz3" name="quiz3">
+         <input name="answer" type="radio" value="1"> 血液<br>
+         <input name="answer" type="radio" value="2"> 肉片<br>
+         <input name="answer" type="radio" value="3"> 咆哮<br>
+         <input name="answer" type="radio" value="4"> 足音<br>
+        <br>
+        <input onclick="TrueOrFalse(3)" type="button" value="解答する">
+    </form>
+<p id="ans3">〔解答はここに表示されます〕</p>
+
+<p><b>問4:</b> 「SCP-2065-JP - 死体石鹸で綺麗さっぱりと！(提供:死体石鹸製品社)」において、SCP-2065-JP-1について述べた文として正しいのはどれでしょう？</p>
+    <form id="quiz4" name="quiz4">
+         <input name="answer" type="radio" value="1"> 構成物品に異常物品を含む。<br>
+         <input name="answer" type="radio" value="2"> 現在実例は回収されていない。<br>
+         <input name="answer" type="radio" value="3"> 複数の民族によって作成されていた。<br>
+         <input name="answer" type="radio" value="4"> 近世以降、オーパーツとして認知されていた。<br>
+        <br>
+        <input onclick="TrueOrFalse(4)" type="button" value="解答する">
+    </form>
+<p id="ans4">〔解答はここに表示されます〕</p>
+
+<p><b>問5:</b> 「SCP-3360-JP - イエス・キリストの再来を100,000,000人くらい呼び出すためのハウトゥー、もしくは死を超越する超大規模な公共事業」にて、SCP-3360-JP-Aの河川上流部にダムが建設されていた当時の河川の水深として正しいものはどれでしょう？</p>
+    <form id="quiz5" name="quiz5">
+         <input name="answer" type="radio" value="1"> 5cm<br>
+         <input name="answer" type="radio" value="2"> 10cm<br>
+         <input name="answer" type="radio" value="3"> 15cm<br>
+         <input name="answer" type="radio" value="4"> 20cm<br>
+        <br>
+        <input onclick="TrueOrFalse(5)" type="button" value="解答する">
+    </form>
+<p id="ans5">〔解答はここに表示されます〕</p>
+
+<p><b>問6:</b> 「SCP-3809-JP - Return」におけるSCP-3809-JPはどの種類の船に属するでしょう？</p>
+    <form id="quiz6" name="quiz6">
+         <input name="answer" type="radio" value="1"> キャラベル船<br>
+         <input name="answer" type="radio" value="2"> キャラック船<br>
+         <input name="answer" type="radio" value="3"> ガレオン船<br>
+         <input name="answer" type="radio" value="4"> ガレー船<br>
+        <br>
+        <input onclick="TrueOrFalse(6)" type="button" value="解答する">
+    </form>
+<p id="ans6">〔解答はここに表示されます〕</p>
+
+<p><b>問7:</b> 「SCP-1938-JP-J - エイリアンVSライター」において、SCP-ENの削除スレッドで本人からの報告無しに削除された4記事の共通点は何でしょう？</p>
+    <form id="quiz7" name="quiz7">
+         <input name="answer" type="radio" value="1"> 頭足類タグがある<br>
+         <input name="answer" type="radio" value="2"> ジャンプスケアがある<br>
+         <input name="answer" type="radio" value="3"> 下位物語層に言及している<br>
+         <input name="answer" type="radio" value="4"> 第五教会に関連している <br>
+        <br>
+        <input onclick="TrueOrFalse(7)" type="button" value="解答する">
+    </form>
+<p id="ans7">〔解答はここに表示されます〕</p>
+
+<p><b>問8:</b> 「SCP-1617-JP - 東北地方のとあるCRANKYさくさくピーナッツ味について」の舞台となる県はどこでしょう？</p>
+    <form id="quiz8" name="quiz8">
+         <input name="answer" type="radio" value="1"> 青森県<br>
+         <input name="answer" type="radio" value="2"> 秋田県<br>
+         <input name="answer" type="radio" value="3"> 山形県<br>
+         <input name="answer" type="radio" value="4"> 岩手県<br>
+        <br>
+        <input onclick="TrueOrFalse(8)" type="button" value="解答する">
+    </form>
+<p id="ans8">〔解答はここに表示されます〕</p>
+
+<p><b>問9:</b> 「SCP-2706-JP - 砲閃」にて、SCP-2706-JPが寄生後に生成する花弁の種類は何に類似しているでしょう？</p>
+    <form id="quiz9" name="quiz9">
+         <input name="answer" type="radio" value="1"> アサガオ<br>
+         <input name="answer" type="radio" value="2"> ゴーヤ<br>
+         <input name="answer" type="radio" value="3"> チューリップ<br>
+         <input name="answer" type="radio" value="4"> ホウセンカ<br>
+        <br>
+        <input onclick="TrueOrFalse(9)" type="button" value="解答する">
+    </form>
+<p id="ans9">〔解答はここに表示されます〕</p>
+
+<p><b>問10:</b> 「SCP-2307-JP - ～カノジョとボクと、時々、チクビ～」においてSCP-2307-JPはどちらでしょう？</p>
+    <form id="quiz10" name="quiz10">
+         <input name="answer" type="radio" value="1"> 左乳首<br>
+         <input name="answer" type="radio" value="2"> 右乳首<br>
+        <br>
+        <input onclick="TrueOrFalse(10)" type="button" value="解答する">
+    </form>
+<p id="ans10">〔解答はここに表示されます〕</p>
+
+
+
+<script type="text/javascript">
+
+
+/* =========================================================
+   解答データ（ここを書き換えて使う）
+   answerN は「問N」の選択肢ごとの文字列を、
+   ラジオボタンの value（1始まり）の順に並べた配列。
+   問題を増やすときは answer3, answer4 … を足すだけ。
+   ========================================================= */
+
+
+var answer1 = [
+    "不正解です。",
+    "正解です！",
+    "不正解です。",
+    "不正解です。"
+];
+var answer2 = [
+    "不正解です。",
+    "不正解です。",
+    "正解です！",
+    "不正解です。"
+];
+var answer3 = [
+    "不正解です。",
+    "不正解です。",
+    "不正解です。",
+    "正解です！"
+];
+var answer4 = [
+    "不正解です。",
+    "不正解です。",
+    "不正解です。",
+    "正解です！"
+];
+var answer5 = [
+    "不正解です。",
+    "正解です！",
+    "不正解です。",
+    "不正解です。"
+];
+var answer6 = [
+    "正解です！",
+    "不正解です。",
+    "不正解です。",
+    "不正解です。"
+];
+var answer7 = [
+    "正解です！",
+    "不正解です。",
+    "不正解です。",
+    "不正解です。"
+];
+var answer8 = [
+    "正解です！",
+    "不正解です。",
+    "不正解です。",
+    "不正解です。"
+];
+var answer9 = [
+    "正解です！",
+    "不正解です。",
+    "不正解です。",
+    "不正解です。"
+];
+var answer10 = [
+    "正解です！",
+    "不正解です。"
+];
+
+
+/* =========================================================
+   TrueOrFalse(number)
+   ・number … 問題番号（1始まり）
+   ・quizN フォームで選ばれたラジオの value を読み、
+     answerN 配列の「value - 1」番目の文字列を
+     ansN の innerHTML に書き込む
+   ========================================================= */
+
+function TrueOrFalse(number) {
+  // 1. 対象のフォームと出力先を取得
+  var form = document.getElementById("quiz" + number);
+  var out  = document.getElementById("ans" + number);
+  if (!form || !out) {
+    console.warn("quiz" + number + " または ans" + number + " が見つかりません");
+    return;
+  }
+
+  // 2. 解答リストを取得
+  var list = window["answer" + number];
+  if (!list || !list.length) {
+    console.warn("answer" + number + " が定義されていません");
+    out.innerHTML = "〔解答データが未定義です〕";
+    return;
+  }
+
+  // 3. 選択中のラジオボタンを取得（未選択なら案内を出す）
+  var checked = form.querySelector('input[name="answer"]:checked');
+  if (!checked) {
+    out.innerHTML = "選択肢を選んでから解答してください。";
+    return;
+  }
+
+  // 4. value（1始まり）→ 配列のインデックス（0始まり）に変換
+  var index = Number(checked.value) - 1;
+  var text  = list[index];
+
+  if (text === undefined) {
+    out.innerHTML = "〔選択肢 " + checked.value + " に対応する解答がありません〕";
+    return;
+  }
+
+  // 5. 書き込み
+  out.innerHTML = text;
+}
+
+
+</script>
+
+</body>
+</html>
+[[/html]]
+[[include component:colend hide=▲ クイズを閉じる]]
