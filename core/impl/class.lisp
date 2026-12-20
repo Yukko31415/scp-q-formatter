@@ -17,6 +17,17 @@
    (ans     :initarg :ans     :reader question-ans)))
 
 
+(defmacro with-question-slots ((state options ans) question &body body)
+  "with-question-slots ( ( state options ans ) question { form+ } )
+   state   : name;
+   options : name;
+   ans     : name;"
+  `(let ((,state (question-state ,question))
+         (,options (question-options ,question))
+         (,ans (question-ans ,question)))
+     ,@body))
+
+
 
 (defmacro do-options (((str &optional (sup nil sup?)) options &optional (count nil count?)) &body body &aux (var (string->symbol "var")))
   "do-options ( binding { form+ } )
