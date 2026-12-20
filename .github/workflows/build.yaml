@@ -41,6 +41,7 @@ jobs:
       # ========================================
       # 2. ocicl のインストール
       # ========================================
+      
       - name: Install ocicl (Linux)
         if: runner.os == 'Linux'
         run: |
@@ -72,6 +73,10 @@ jobs:
       # ========================================
       # 3. 依存関係のインストールとビルド
       # ========================================
+
+      - name: Disable CRLF conversion
+        run: git config --global core.autocrlf false
+      
       - name: Install Dependencies and Build Executable
         shell: bash
 
