@@ -33,11 +33,9 @@
 (uiop:define-package scp-q-formatter//generator.impl
     (:use cl-sls)
   (:mix #:cl-sls #:uiop #:alexandria)
-  (:mix scp-q-formatter//class.impl)
-  (:export #:*header*
-	   #:*footer*
-	   #:*js-start*
-	   #:*js-end*))
+  (:local-nicknames (class scp-q-formatter//class.impl))
+  (:export #:print-answer-data #:print-question-html #:with-header-and-footer
+ #:with-js-block))
 
 ;;;; ----
 ;; main

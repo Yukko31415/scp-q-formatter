@@ -112,15 +112,20 @@ function TrueOrFalse(number) {
 
 
 (defmacro with-header-and-footer (stream &body body)
-  "( \"with-header-and-footer\" **stream:** value stream { form }+ )"
+  "with-header-and-footer ( stream: value stream; { form }+ )"
   `(progn (format ,stream "~A~2%" *header*)
           ,@body
           (format ,stream "~2%~A" *footer*)))
 
-(defmacro with-js-block (stream &body body)
-  `(progn (format ,stream "~2%~A~2%~A~2%" *js-start* *answer-data-commnet*)
-          ,@body
-          (format ,stream "~2%~A~2%~A" *trueorfalse* *js-end*)))
+(defmacro with-js-block ((stream &key (true *answer-str/true*) (false *answer-str/false*)) &body body)
+  "with-js-block ( ( stream { key+ } ) { form+ } )
+   key ::= \":true\" true:  value string;
+         | \"false\" false: value string;"
+  `(let ((*answer-str/true* ,true)
+         (*answer-str/false* ,false))
+     (format ,stream "~2%~A~2%~A~2%" *js-start* *answer-data-commnet*)
+     ,@body
+     (format ,stream "~2%~A~2%~A" *trueorfalse* *js-end*)))
 
 
 
@@ -169,11 +174,15 @@ function TrueOrFalse(number) {
 
 
 (defun print-question-html (stream &key number statement options)
+  "print-question-html ( stream { key+ } )
+   key ::= \"number\"    num:  value integer;
+         | \"statement\" str:  value string;
+         | \"options\"   list: values list;"
   (fresh-line)
   (funcall *question-html-header* stream number statement)
   (terpri stream)
 
-  (do-options ((str) options count)
+  (class:do-options ((str) options count)
     (funcall *question-html-option* stream count str)
     (fresh-line stream))
 
@@ -210,13 +219,20 @@ function TrueOrFalse(number) {
   (fresh-line stream)
   (funcall *answer-data-header* stream question-num)
   (fresh-line stream)
-  (do-options ((str sup) options count) (declare (ignore str))
-    (when (< 1 count) (princ #\, stream))
-    (fresh-line stream)
-    (print-answer-option stream (= count answer-num) sup))
+  (class:do-options ((str sup) options count) (declare (ignore str))
+   (when (< 1 count) (princ #\, stream))
+   (fresh-line stream)
+   (print-answer-option stream (= count answer-num) sup))
   (fresh-line stream)
   (princ *answer-data-footer* stream)
   (values))
+
+
+
+
+
+
+
 
 
 
