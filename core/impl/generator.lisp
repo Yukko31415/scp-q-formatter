@@ -123,9 +123,9 @@ function TrueOrFalse(number) {
          | \":false\" false: value string;"
   `(let ((*answer-str/true* ,true)
          (*answer-str/false* ,false))
-     (format ,stream "~2%~A~2%~A~2%" *js-start* *answer-data-commnet*)
+     (format ,stream "~%~A~2%~A~2%" *js-start* *answer-data-commnet*)
      ,@body
-     (format ,stream "~2%~A~2%~A" *trueorfalse* *js-end*)))
+     (format ,stream "~2%~A~%~A" *trueorfalse* *js-end*)))
 
 
 
