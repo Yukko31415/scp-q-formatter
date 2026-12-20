@@ -1,10 +1,12 @@
 
 = SCP-Q-FORMATTER =
-:toc:
+:toc: macro
 
 [.text-right]
 [red]*Ver:*
 include::VERSION.txt[]
+
+toc::[]
 
 == 概要 ==
 
