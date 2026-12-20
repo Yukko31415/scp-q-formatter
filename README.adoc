@@ -97,7 +97,6 @@ Q. これは問題文です
 <p id="ans1">〔解答はここに表示されます〕</p>
 
 
-
 <script type="text/javascript">
 
 
@@ -161,7 +160,6 @@ function TrueOrFalse(number) {
   // 5. 書き込み
   out.innerHTML = text;
 }
-
 
 </script>
 
