@@ -22,7 +22,8 @@
 (uiop:define-package scp-q-formatter//class.impl
     (:use cl-sls)
   (:mix #:cl-sls #:uiop #:alexandria)
-  (:export #:do-options #:make-options #:make-question))
+  (:export #:do-options  #:make-options #:make-question
+           #:with-question-slots))
 
 (uiop:define-package scp-q-formatter//parser.impl
     (:use cl-sls)
