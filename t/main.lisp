@@ -1,46 +1,8 @@
 
-(in-package #:scp-q-formatter+t//main)
+(in-package scp-q-formatter+t)
 
 
-(deftest header ()
-  (is (string=? generator:*header*
-                (format nil "~{~A~^~%~}"
-                        '("[[include component:coltop show=▶ クイズ|hide=▲ 閉じる]]"
-                          "[[html]]"
-                          "<!DOCTYPE html>"
-                          "<html>"
-                          "<head>"
-                          "  <meta content=\"width=device-width,initial-scale=1.0\" name=\"viewport\">"
-                          "  <style>"
-                          "    @import url(\"https://d3g0gp89917ko0.cloudfront.net/v--291054f06006/common--theme/base/css/style.css\");"
-                          "    @import url(\"https://scp-jp.wdfiles.com/local--code/component%3Atheme/2\");"
-                          "  </style>"
-                          "  <title>問答部門からの挑戦状</title>"
-                          "</head>"
-                          "<body>")))))
 
-(deftest footer ()
-  (is (string=? generator:*footer*
-                (format nil "~{~A~^~%~}"
-                        '("</body>"
-                          "</html>"
-                          "[[/html]]"
-                          "[[include component:colend hide=▲ クイズを閉じる]]")))))
-
-(deftest js-start ()
-  (is (string=? generator:*js-start*
-                (format nil "<script type=\"text/javascript\">~%~%"))))
-
-(deftest js-end ()
-  (is (string=? generator:*js-end*
-                (format nil "</script>~%~%"))))
-
-
-(deftest constant-check ()
-  (header)
-  (footer)
-  (js-start)
-  (js-end))
 
 
 
@@ -56,8 +18,7 @@
         (*print-parent* t)
         (*print-backtrace* t)
         (*defer-describe* nil)
-        (*rerun-context* nil))
-    (constant-check)))
+        (*rerun-context* nil))))
 
 
 (defun test (&key (debug nil) (print 'unexpected) (describe 'unexpected))

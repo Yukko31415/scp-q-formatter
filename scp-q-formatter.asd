@@ -8,7 +8,7 @@
   :in-order-to     ((test-op (test-op :scp-q-formatter+t)))
   :build-operation "program-op"
   :entry-point     "scp-q-formatter:main"
-  :depends-on      (:alexandria :cl-scheme-like-syntax)
+  :depends-on      (:alexandria :cl-scheme-like-syntax :alexa)
   :serial t
   :components
   ((:module "core"
@@ -16,6 +16,7 @@
                  (:module "impl"
                   :components ((:file "error")
                                (:file "class")
+                               (:file "parser")
                                (:file "generator")))
 		 (:file "main")))))
 
