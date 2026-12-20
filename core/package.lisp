@@ -45,6 +45,7 @@
     (:nicknames scp-q-formatter)
   (:use #:cl-sls)
   (:mix #:cl-sls #:uiop #:alexandria)
-  (:mix scp-q-formatter//error.impl
-	scp-q-formatter//generator.impl)
+  (:local-nicknames (class     scp-q-formatter//class.impl)
+                    (parser    scp-q-formatter//parser.impl)
+                    (generator scp-q-formatter//generator.impl))
   (:export #:main))
