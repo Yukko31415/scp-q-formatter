@@ -4,6 +4,7 @@
     (:use #:cl))
 (in-package scp-q-formatter//package)
 
+
 ;;;; ----
 ;; impl
 
@@ -16,10 +17,18 @@
 	   #:too-few-options
 	   #:unmatch-question-number))
 
+
+
 (uiop:define-package scp-q-formatter//class.impl
     (:use cl-sls)
   (:mix #:cl-sls #:uiop #:alexandria)
   (:export #:do-options #:make-options #:make-question))
+
+(uiop:define-package scp-q-formatter//parser.impl
+    (:use cl-sls)
+  (:local-nicknames (class scp-q-formatter//class.impl)
+                    (lexer alexa))
+  (:export #:parse-qstring))
 
 (uiop:define-package scp-q-formatter//generator.impl
     (:use cl-sls)
