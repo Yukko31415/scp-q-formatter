@@ -50,10 +50,16 @@
                  :ans     ans))
 
 (defun make-option (str sup)
+  (assert (string? str))
+  (assert (or (string? sup) (null? sup)))
   (make-instance 'option :str str :sup sup))
 
 (defun make-options (list)
-  "make-options ( options: value list; )
+  "make-option ( ( { option+ } ) ) => list
+   option ::= ( str: string; sup: string; )"
+  (loop :for (str sup) :in list
+        :collect (make-option str sup)))
+
 
    options ::= ( { option+ } )
    option  ::= ( str sup )
