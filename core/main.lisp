@@ -8,25 +8,14 @@
 (defun format-questions (stream string)
   (let ((questions (parser:parse-qstring string)))
     (generator:with-header-and-footer stream
-      (loop :for q :in questions
-            :for num :from 1
-            :do (class:with-question-slots (state options ans) q
-                  (declare (ignore ans))
-                  (generator:print-question-html stream
-                                                 :number num
-                                                 :statement state
-                                                 :options options))
-                (terpri stream))
+      (generator:with-question-html-printer (printer questions)
+        (loop :for val := (printer stream)
+              :while val
+              :do (terpri stream)))
       (generator:with-js-block (stream)
-        (loop :for q :in questions
-              :for q-num :from 1
-              :do (class:with-question-slots (state opt ans) q
-                    (declare (ignore state))
-                    (generator:print-answer-data stream
-                                                 :question-num q-num
-                                                 :answer-num ans
-                                                 :options opt)))))))
-
+        (generator:with-answer-data-printer (printer questions)
+          (loop :for val := (printer stream)
+                :while val))))))
 
 ;;;; ----
 ;; main

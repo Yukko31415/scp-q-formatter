@@ -12,21 +12,20 @@
    (sup :initarg :sup :reader option-sup)))
 
 (defclass question ()
-  ((state   :initarg :state   :reader question-state)
+  ((state   :initarg :state   :reader question-statement)
    (options :initarg :options :reader question-options)
    (ans     :initarg :ans     :reader question-ans)))
 
 
-(defmacro with-question-slots ((state options ans) question &body body)
-  "with-question-slots ( ( state options ans ) question { form+ } )
-   state   : name;
+(defmacro with-question-slots ((statement options ans) question &body body)
+  "with-question-slots ( ( statement options ans ) question { form+ } )
+   statement   : name;
    options : name;
    ans     : name;"
-  `(let ((,state (question-state ,question))
-         (,options (question-options ,question))
-         (,ans (question-ans ,question)))
+  `(let ((,statement (question-statement ,question))
+         (,options   (question-options ,question))
+         (,ans       (question-ans ,question)))
      ,@body))
-
 
 
 (defmacro do-options (((str &optional (sup nil sup?)) options &optional (count nil count?)) &body body &aux (var (string->symbol "var")))
