@@ -28,8 +28,7 @@ link:https://www.sbcl.org[`sbcl（Steel Bank Common Lisp）`] 、
 link:https://github.com/ocicl/ocicl[`ocicl（OCI system for Common Lisp）`] が必要です。
 
 リポジトリにある `justfile` からビルドする際は、更に
-link:https://github.com/casey/just.git[`just`] 、
-link:https://github.com/fare/cl-launch.git[`cl-launch`] が必要です。
+link:https://github.com/casey/just.git[`just`] が必要です。
 
 ==== via justfile ====
 
@@ -38,7 +37,7 @@ link:https://github.com/fare/cl-launch.git[`cl-launch`] が必要です。
 ----
 just make
 ----
-`ocicl` がインストールされている場合、自動で依存関係がインストールされ、その後に `cl-launch` がビルドを行います。
+`ocicl` がインストールされている場合、自動で依存関係がインストールされ、その後にビルドが行われます。
 
 
 
@@ -195,7 +194,7 @@ Q. これは問題文です
 ----
 
 行頭に丸数字、その後に選択肢文を続けます。 +
-選択肢文は一行のみ許されます。 +
+選択肢文はそれぞれ一行のみ許されます。 +
 途中にパイプ `|` を挟むと、補足文（解答欄に追加表示される文字列）を記述することができます。
 
 === 正答番号 ===
