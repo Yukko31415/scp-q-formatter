@@ -16,7 +16,7 @@
                                                  :number num
                                                  :statement state
                                                  :options options))
-                (terpri stream) (terpri stream))
+                (terpri stream))
       (generator:with-js-block (stream)
         (loop :for q :in questions
               :for q-num :from 1
