@@ -35,8 +35,8 @@
     (:use cl-sls)
   (:mix #:cl-sls #:uiop #:alexandria)
   (:local-nicknames (class scp-q-formatter//class.impl))
-  (:export #:print-answer-data #:print-question-html #:with-header-and-footer
- #:with-js-block))
+  (:export #:with-answer-data-printer #:with-header-and-footer #:with-js-block
+ #:with-question-html-printer))
 
 ;;;; ----
 ;; main
