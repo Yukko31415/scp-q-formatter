@@ -120,7 +120,7 @@ function TrueOrFalse(number) {
 (defmacro with-js-block ((stream &key (true *answer-str/true*) (false *answer-str/false*)) &body body)
   "with-js-block ( ( stream { key+ } ) { form+ } )
    key ::= \":true\" true:  value string;
-         | \"false\" false: value string;"
+         | \":false\" false: value string;"
   `(let ((*answer-str/true* ,true)
          (*answer-str/false* ,false))
      (format ,stream "~2%~A~2%~A~2%" *js-start* *answer-data-commnet*)
@@ -162,7 +162,7 @@ function TrueOrFalse(number) {
                `(formatter
                  ,(string-append
                    "        <br>~%"
-                   "        <input onclick=\"TrueOrFalse~A()\" type=\"button\" value=\"解答する\">~%"
+                   "        <input onclick=\"TrueOrFalse(~A)\" type=\"button\" value=\"解答する\">~%"
                    "    </form>~%"
                    "<p id=\"ans~0@*~A\">〔解答はここに表示されます〕</p>"))))
     (footer)))
@@ -186,7 +186,8 @@ function TrueOrFalse(number) {
     (funcall *question-html-option* stream count str)
     (fresh-line stream))
 
-  (funcall *question-html-footer* stream number))
+  (funcall *question-html-footer* stream number)
+  (fresh-line stream))
 
 
 ;;;; -----------
