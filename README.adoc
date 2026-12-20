@@ -1,5 +1,6 @@
 
 = SCP-Q-FORMATTER =
+:toc:
 
 [.text-right]
 [red]*Ver:*
