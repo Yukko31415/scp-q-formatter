@@ -37,7 +37,6 @@
       (if count? `(let ((,count 1)) ,do-form) do-form))))
 
 
-
 (defun make-question (state options ans)
   "make-question ( state options ans )  
 
@@ -60,18 +59,35 @@
   (loop :for (str sup) :in list
         :collect (make-option str sup)))
 
-
-   options ::= ( { option+ } )
-   option  ::= ( str sup )
-
-   str : value string;
-   sup : value (or string null);"
-  (loop :for l :in list
-        :collect (destructuring-bind (str sup) l
-                   (make-option str sup))))
+;;;; ---------------------
+;; print-opject question
 
 
- 
+(defun integer->circled (integer)
+  (let ((code   (1- (char->code #\①))))
+    (code->char (+ code integer))))
+
+(defun print-options (options stream)
+  (loop :for option :in options
+        :for code :from 1
+        :for char := (integer->circled code)
+          :initially  (fresh-line stream)
+        :do (format stream "~A ~A~@[|~A~]" char
+                    (option-str option)
+                    (option-sup option))
+            (fresh-line stream)))
+
+(defmethod print-object ((obj question) stream)
+  (progn (fresh-line stream) (princ "------" stream) (fresh-line stream))
+  (format stream "Q. ~A~2%" (question-state obj))
+  (print-options (question-options obj) stream)
+  (terpri stream)
+  (format stream "解答 ~A" (integer->circled (question-ans obj)))
+  (progn (fresh-line stream) (princ "------" stream) (fresh-line stream)))
+
+
+
+
 
 
 
