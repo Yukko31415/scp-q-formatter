@@ -1,16 +1,27 @@
+set indentation := "  "
 
-[arg("port", long="port")]
 [arg("client", long="client")]
-exec port="4005" client="sly":
-	sbcl --noinform --eval '(asdf:load-system :scp-q-formatter)' \
-	     --eval '(asdf:load-system :{{ if client == "slime" { "swank" } else { "slynk" } }})' \
-		 --eval '({{ if client == "slime" { "swank" } else { "slynk" } }}:create-server :port {{port}} :dont-close t)'
+[arg("port", long="port")]
+exec port="4005" client="slime":
+    sbcl --noinform \
+         --eval '(asdf:load-system :scp-q-formatter+t)' \
+         --eval '(asdf:load-system :{{ if client == "sly" { "slynk" } else { "swank" } }})' \
+         --eval '({{ if client == "sly" { "slynk" } else { "swank" } }}:create-server :port {{ port }} :dont-close t)'
 
 
-app := file_name(justfile_directory())
+app := justfile_directory()
 make:
-	ocicl install
-	buildapp --asdf-tree '{{app}}' \
-	         --eval '(asdf:make :scp-q-formatter)'
+    ocicl install
+    sbcl --non-interactive --no-userinit --no-sysinit \
+         --eval '(require :asdf)' \
+         --eval '(asdf:initialize-source-registry \
+                   (list :source-registry (list :directory #P"{{ app }}") :inherit-configuration))' \
+         --eval  '(asdf:make :scp-q-formatter)'
 
-
+test:
+    ocicl install
+    sbcl --non-interactive --no-userinit --no-sysinit \
+         --eval '(require :asdf)' \
+         --eval '(asdf:initialize-source-registry \
+                   (list :source-registry (list :directory #P"{{ app }}") :inherit-configuration))' \
+         --eval  '(asdf:test-system :scp-q-formatter)'
