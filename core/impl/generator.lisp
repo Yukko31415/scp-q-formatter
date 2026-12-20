@@ -186,7 +186,8 @@ function TrueOrFalse(number) {
     (funcall *question-html-option* stream count str)
     (fresh-line stream))
 
-  (funcall *question-html-footer* stream number))
+  (funcall *question-html-footer* stream number)
+  (fresh-line stream))
 
 
 ;;;; -----------
