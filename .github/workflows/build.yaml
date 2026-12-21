@@ -20,6 +20,13 @@ jobs:
         with:
           submodules: recursive
 
+      - name: version.txt を読む
+        id: ver
+        shell: pwsh
+        run: |
+          $v = (Get-Content -Raw version.txt).Trim().Trim('"')
+          "version=$v" >> $env:GITHUB_OUTPUT
+
       # ========================================
       # 1. 各OSでSBCLをインストール
       # ========================================
@@ -97,7 +104,7 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: scp-q-formatter-${{ matrix.os }}
+          name: scp-q-formatter-v${{ steps.ver.outputs.version }}-${{ matrix.os }}
           path: |
             scp-q-formatter
             scp-q-formatter.exe
