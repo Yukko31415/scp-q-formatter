@@ -81,9 +81,9 @@
 
 (lexer:define-string-lexer q-lexer
   ((:not-newline "[^\\r\\n]+")
-   (:spaces      "[\t\f\v ]*")
+   (:spaces      "[\\t\\f\\v ]*")
    (:circled     "[①-⑳]"))
-  ((eager "Q\.{{SPACES}}")                         (return (cons :Q.     $@)))
+  ((eager "Q\\.{{SPACES}}")                        (return (cons :Q.     $@)))
   ((eager "({{CIRCLED}}){{SPACES}}")               (return (cons :opnum  (circled->integer (char $@ 0)))))
   ((eager "解答{{SPACES}}({{CIRCLED}}){{SPACES}}") (return (cons :answer (circled->integer (char $1 0)))))
   ("{{NOT-NEWLINE}}"                               (return (cons :string $@)))
@@ -110,6 +110,9 @@
    question : value string;"
   (loop :for list :in (collect-questions (collect-tokens q-lexer string))
         :collect (make-question list)))
+
+
+
 
 
 
