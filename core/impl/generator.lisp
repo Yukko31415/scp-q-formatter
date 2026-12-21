@@ -112,15 +112,20 @@ function TrueOrFalse(number) {
 
 
 (defmacro with-header-and-footer (stream &body body)
-  "( \"with-header-and-footer\" **stream:** value stream { form }+ )"
+  "with-header-and-footer ( stream: value stream; { form }+ )"
   `(progn (format ,stream "~A~2%" *header*)
           ,@body
           (format ,stream "~2%~A" *footer*)))
 
-(defmacro with-js-block (stream &body body)
-  `(progn (format ,stream "~2%~A~2%~A~2%" *js-start* *answer-data-commnet*)
-          ,@body
-          (format ,stream "~2%~A~2%~A" *trueorfalse* *js-end*)))
+(defmacro with-js-block ((stream &key (true *answer-str/true*) (false *answer-str/false*)) &body body)
+  "with-js-block ( ( stream { key+ } ) { form+ } )
+   key ::= \":true\" true:  value string;
+         | \":false\" false: value string;"
+  `(let ((*answer-str/true* ,true)
+         (*answer-str/false* ,false))
+     (format ,stream "~%~A~2%~A~2%" *js-start* *answer-data-commnet*)
+     ,@body
+     (format ,stream "~2%~A~%~A" *trueorfalse* *js-end*)))
 
 
 
@@ -157,7 +162,7 @@ function TrueOrFalse(number) {
                `(formatter
                  ,(string-append
                    "        <br>~%"
-                   "        <input onclick=\"TrueOrFalse~A()\" type=\"button\" value=\"解答する\">~%"
+                   "        <input onclick=\"TrueOrFalse(~A)\" type=\"button\" value=\"解答する\">~%"
                    "    </form>~%"
                    "<p id=\"ans~0@*~A\">〔解答はここに表示されます〕</p>"))))
     (footer)))
@@ -169,15 +174,38 @@ function TrueOrFalse(number) {
 
 
 (defun print-question-html (stream &key number statement options)
+  ;; print-question-html ( stream { key+ } )
+  ;;  key ::= \"number\"    num:  value integer;
+  ;;        | \"statement\" str:  value string;
+  ;;        | \"options\"   list: values list;
   (fresh-line)
   (funcall *question-html-header* stream number statement)
   (terpri stream)
 
-  (do-options ((str) options count)
+  (class:do-options ((str) options count)
     (funcall *question-html-option* stream count str)
     (fresh-line stream))
 
-  (funcall *question-html-footer* stream number))
+  (funcall *question-html-footer* stream number)
+  (fresh-line stream))
+
+(defun make-question-html-printer (questions &aux (number 0))
+  (lambda (stream)
+    (let ((question (pop@ questions))
+          (num      (inc@ number)))
+      (if (null? question) nil
+          (progn (class:with-question-slots (state opt ans) question
+                   (declare (ignore ans))
+                   (print-question-html stream :number num
+                                               :statement state
+                                               :options opt))
+                 t)))))
+
+(defmacro with-question-html-printer ((printer questions) &body body &aux (fn (string->symbol "fn")))
+  "with-question-html-printer ( ( printer questions ) { form+ } )"
+  `(let ((,fn (make-question-html-printer ,questions)))
+     (flet ((,printer (stream) (funcall  ,fn stream)))
+       ,@body)))
 
 
 ;;;; -----------
@@ -200,23 +228,52 @@ function TrueOrFalse(number) {
                  sup)
          stream))
 
-
-(defun print-answer-data (stream &key question-num answer-num options)
-  "print-answer-data (stream { key+ })
-
-   key ::= \":question-num\" question : value number
-         | \":answer-num\"   answer   : value number
-         | \":options\"      options  : value list" 
+(defun print-answer-data (stream &key q-num a-num options)
+  ;; print-answer-data (stream { key+ })
+  ;;  key ::= \":q-num\"   question : value number
+  ;;        | \":a-num\"   answer   : value number
+  ;;        | \":options\" options  : value list  
   (fresh-line stream)
-  (funcall *answer-data-header* stream question-num)
+  (funcall *answer-data-header* stream q-num)
   (fresh-line stream)
-  (do-options ((str sup) options count) (declare (ignore str))
+  (class:do-options ((str sup) options count) (declare (ignore str))
     (when (< 1 count) (princ #\, stream))
     (fresh-line stream)
-    (print-answer-option stream (= count answer-num) sup))
+    (print-answer-option stream (= count a-num) sup))
   (fresh-line stream)
   (princ *answer-data-footer* stream)
   (values))
+
+
+(defun make-answer-data-printer (questions &aux (number 0))
+  (lambda (stream)
+    (let ((question (pop@ questions))
+          (num (inc@ number)))
+      (if (null? question) nil
+          (progn (class:with-question-slots (state opt ans) question
+                   (declare (ignore state))
+                   (print-answer-data stream :q-num num
+                                             :a-num ans
+                                             :options opt))
+                 t)))))
+
+
+(defmacro with-answer-data-printer ((printer questions) &body body &aux (fn (string->symbol "fn")))
+  "with-answer-data-printer ( ( printer questions ) { form+ } )"
+  `(let ((,fn (make-answer-data-printer ,questions)))
+     (flet ((,printer (stream) (funcall  ,fn stream)))
+       ,@body)))
+
+
+
+
+
+
+
+
+
+
+
 
 
 

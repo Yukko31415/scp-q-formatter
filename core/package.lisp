@@ -22,7 +22,8 @@
 (uiop:define-package scp-q-formatter//class.impl
     (:use cl-sls)
   (:mix #:cl-sls #:uiop #:alexandria)
-  (:export #:do-options #:make-options #:make-question))
+  (:export #:do-options  #:make-options #:make-question
+           #:with-question-slots))
 
 (uiop:define-package scp-q-formatter//parser.impl
     (:use cl-sls)
@@ -33,11 +34,9 @@
 (uiop:define-package scp-q-formatter//generator.impl
     (:use cl-sls)
   (:mix #:cl-sls #:uiop #:alexandria)
-  (:mix scp-q-formatter//class.impl)
-  (:export #:*header*
-	   #:*footer*
-	   #:*js-start*
-	   #:*js-end*))
+  (:local-nicknames (class scp-q-formatter//class.impl))
+  (:export #:with-answer-data-printer #:with-header-and-footer #:with-js-block
+ #:with-question-html-printer))
 
 ;;;; ----
 ;; main
@@ -46,6 +45,7 @@
     (:nicknames scp-q-formatter)
   (:use #:cl-sls)
   (:mix #:cl-sls #:uiop #:alexandria)
-  (:mix scp-q-formatter//error.impl
-	scp-q-formatter//generator.impl)
+  (:local-nicknames (class     scp-q-formatter//class.impl)
+                    (parser    scp-q-formatter//parser.impl)
+                    (generator scp-q-formatter//generator.impl))
   (:export #:main))
