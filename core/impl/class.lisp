@@ -89,7 +89,7 @@
 
 (defmethod print-object ((obj question) stream)
   (progn (fresh-line stream) (princ "------" stream) (fresh-line stream))
-  (format stream "Q. ~A~2%" (question-state obj))
+  (format stream "Q. ~A~2%" (question-statement obj))
   (print-options (question-options obj) stream)
   (terpri stream)
   (format stream "解答 ~A" (integer->circled (question-ans obj)))
