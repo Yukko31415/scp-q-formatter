@@ -24,7 +24,7 @@ jobs:
         id: ver
         shell: pwsh
         run: |
-          $v = (Get-Content -Raw VERSION .txt).Trim().Trim('"')
+          $v = (Get-Content -Raw VERSION.txt).Trim().Trim('"')
           "version=$v" >> $env:GITHUB_OUTPUT
 
       # ========================================
