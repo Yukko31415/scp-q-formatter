@@ -128,12 +128,13 @@
 
 ;; build-option-string
 
-(defun %build-option-string (string1 &optional pipe string2)
-  (declare (ignore pipe))
-  (flet ((str (list) (apply #'string-append list)))
-    (cond
-      ((and string1 string2) (list (str string1) (str string2)))
-      (string1               (list (str string1) nil)))))
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (defun %build-option-string (string1 &optional pipe string2)
+    (declare (ignore pipe))
+    (flet ((str (list) (apply #'string-append list)))
+      (cond
+        ((and string1 string2) (list (str string1) (str string2)))
+        (string1               (list (str string1) nil))))))
 
 (yc:define-parser build-option-string
   (:start-symbol strings)
