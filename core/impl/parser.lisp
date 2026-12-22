@@ -48,27 +48,6 @@
     (- char-code (load-time-value (1- (char->code #\①))))))
 
 
-(defun tokenize (lexer string &aux (l (funcall lexer string)))
-  (loop :for tok := (funcall l)
-        :while tok
-        :collect tok))
-
-(defun re-tokenize (tok)
-  (lambda (term) (cons tok term)))
-
-
-(defun ignore-left (a b)
-  (declare (ignore a))
-  b)
-
-(defun ignore-right (a b)
-  (declare (ignore b))
-  a)
-
-(defun escape (pipe term)
-  (declare (ignore pipe))
-  (cons :string term))
-
 (eval-when (:compile-toplevel :load-toplevel :execute)
   (defmacro make-lexer (token-list &optional (passthroughs nil passthroughs?))
     (alexandria:with-gensyms (cons tok val)
@@ -87,7 +66,27 @@
       ,(if passthroughs?
            `(make-lexer ,tokens ,passthroughs)
            `(make-lexer ,tokens))
-      ,parser)))
+      ,parser))
+
+  (defun tokenize (lexer string &aux (l (funcall lexer string)))
+    (loop :for tok := (funcall l)
+          :while tok
+          :collect tok))
+
+  (defun re-tokenize (tok)
+    (lambda (term) (cons tok term)))
+
+  (defun ignore-left (a b)
+    (declare (ignore a))
+    b)
+
+  (defun ignore-right (a b)
+    (declare (ignore b))
+    a)
+
+  (defun escape (pipe term)
+    (declare (ignore pipe))
+    (cons :string term)))
 
 
 ;;;; --------------
