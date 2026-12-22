@@ -121,3 +121,4 @@ uiop, ghcr.io/ocicl/asdf@sha256:c31bc0ad720d484b6e4eb1a94bfea1a1fcaa431e01043498
 undefined-variables-throttled, ghcr.io/ocicl/asdf@sha256:c31bc0ad720d484b6e4eb1a94bfea1a1fcaa431e0104349811ee721d2e0709ed, asdf-3.3.7/test/undefined-variables-throttled.asd
 which-asd, ghcr.io/ocicl/asdf@sha256:c31bc0ad720d484b6e4eb1a94bfea1a1fcaa431e0104349811ee721d2e0709ed, asdf-3.3.7/test/sources/which-asd.asd
 which-asd2, ghcr.io/ocicl/asdf@sha256:c31bc0ad720d484b6e4eb1a94bfea1a1fcaa431e0104349811ee721d2e0709ed, asdf-3.3.7/test/sources/b/which-asd2.asd
+yacc, ghcr.io/ocicl/yacc@sha256:44452a8cbece9e1d132c2c37b95051b8ae7cdaee8c79257ec6b73949f1e28e7e, cl-yacc-20250819-d02b6ea/yacc.asd
