@@ -2,7 +2,7 @@
 
 (uiop:define-package #:scp-q-formatter//package
     (:use #:cl))
-(in-package scp-q-formatter//package)
+(in-package #:scp-q-formatter//package)
 
 
 ;;;; ----
