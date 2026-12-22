@@ -40,19 +40,19 @@
         :else
           :collect (cons type val)))
 
-(defmacro extract-option@ (tokens &optional (split-by-pipe? T))
+(defmacro extract-option-string-list@ (tokens split-by-pipe?)
   `(loop :while ,tokens
          :for (type . val) := (pop@ ,tokens)
          :until ,(if split-by-pipe? '(eq type :pipe) nil)
          :collect val))
 
-(defun %make-option (tokens)
-  (let ((str (extract-option@ tokens t))
-        (sup (extract-option@ tokens nil)))
+(defun make-option-strings-list (tokens)
+  (let ((str (extract-option-string-list@ tokens t))
+        (sup (extract-option-string-list@ tokens nil)))
     (values str sup)))
 
-(defun make-option (list1 list2)
-  (values
+(defun make-option-string (list1 list2)
+  (list
    (when list1
      (with-output-to-string (stream)
        (dolist (string list1) (princ string stream))
@@ -65,7 +65,7 @@
 (defun parse-option (string)
   (let* ((tokens  (collect-tokens q-option-lexer string))
          (escaped (apply-escape tokens)))
-    (values->list (call-with-values #'make-option (%make-option escaped)))))
+    (call-with-values #'make-option-string (make-option-strings-list escaped))))
 
 (defun check-options (tokens)
   (loop :for (op str) :on tokens :by #'cddr
@@ -82,12 +82,13 @@
 (lexer:define-string-lexer q-lexer
   ((:not-newline "[^\\r\\n]+")
    (:spaces      "[\\t\\f\\v ]*")
-   (:circled     "[①-⑳]"))
-  ((eager "Q\\.{{SPACES}}")                        (return (cons :Q.     $@)))
+   (:circled     "[①-⑳]")
+   (:bs          "\\"))
+  ((eager "Q{{BS}}.{{SPACES}}")                    (return (cons :Q.     $@)))
   ((eager "({{CIRCLED}}){{SPACES}}")               (return (cons :opnum  (circled->integer (char $@ 0)))))
   ((eager "解答{{SPACES}}({{CIRCLED}}){{SPACES}}") (return (cons :answer (circled->integer (char $1 0)))))
   ("{{NOT-NEWLINE}}"                               (return (cons :string $@)))
-  ("[\\r?\\n]+" nil))
+  ("[{{BS}}r?{{BS}}n]+" nil))
 
 (defun collect-questions (tokens)
   (loop :while tokens
@@ -105,11 +106,11 @@
 
 (defun parse-qstring (string)
   "parse-qstring ( string ) => list
-
    list ::= ( { question+ } )
    question : value string;"
   (loop :for list :in (collect-questions (collect-tokens q-lexer string))
         :collect (make-question list)))
+
 
 
 
