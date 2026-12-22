@@ -28,7 +28,8 @@
 (uiop:define-package scp-q-formatter//parser.impl
     (:use cl-sls)
   (:local-nicknames (class scp-q-formatter//class.impl)
-                    (lexer alexa))
+                    (lexer alexa)
+                    (yc yacc))
   (:export #:parse-qstring))
 
 (uiop:define-package scp-q-formatter//generator.impl
@@ -36,7 +37,7 @@
   (:mix #:cl-sls #:uiop #:alexandria)
   (:local-nicknames (class scp-q-formatter//class.impl))
   (:export #:with-answer-data-printer #:with-header-and-footer #:with-js-block
- #:with-question-html-printer))
+           #:with-question-html-printer))
 
 ;;;; ----
 ;; main
