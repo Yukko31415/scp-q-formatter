@@ -2,6 +2,39 @@
 (in-package scp-q-formatter//parser.impl)
 
 
+;; パーサーの構造を手書きループ（v0.8.2）から `cl-yacc' を使ったものに変更
+;; 実装に対するベンチマーク比較は以下
+
+#| --------------------------------------------------------------------------------------------------- |#
+;; 指標	                旧（alexa＋手書きループ）     新（alexa＋多層 cl-yacc）	  差                   ;;
+;; --------------------------------------------------------------------------------------------------- ;;
+;; 実時間（中央値）     1.062 s	                      1.229 s	                  +15.7%               ;;
+;; 実時間（平均）       1.067 s	                      1.229 s	                  +15.2%               ;;
+;; 1 パースあたり       106.2 µs	              122.9 µs	                  +16.7 µs            ;;
+;; 1 文字あたり時間     87.2 ns	                      100.9 ns	                  +13.7 ns             ;;
+;; スループット	        11.47 M 文字/秒	              9.91 M 文字/秒	          -13.6%               ;;
+;; consed	        1.0430 GB	              1.4248 GB	                  +36.6%（+382 MB）    ;;
+;; 1 パースの consed	104.3 KB	              142.5 KB	                  +38.2 KB             ;;
+;; 1 文字あたり consed	85.6 B	                      117.0 B	                  +31.4 B              ;;
+;; GC 時間	        0.077 s（7.3%）	              0.106 s（8.6%）	          +38%                 ;;
+;; 非 GC 時間           0.979 s	                      1.123 s	                  +14.7%               ;;
+;; user	                0.943 s	                      1.109 s	                  +17.6%               ;;
+;; system	        0.121 s	                      0.128 s	                  +5.8%                ;;
+;; 変動係数	        1.35%	                      0.19%	                  ----                 ;;
+#| --------------------------------------------------------------------------------------------------- |#
+
+#| ----------------------------------------------------------------------------- |#
+;; 成分	                          増分	      全体増分（+0.173 s）に対する割合   ;;
+;; ----------------------------------------------------------------------------- ;;
+;; 計算そのもの（user）	          +166 ms     約 96%                             ;;
+;; うち GC（run 時間の GC 分）	  +32 ms      約 18%                             ;;
+;; system（ページフォールト等）	  +7 ms	      約 4%                              ;;
+#| ----------------------------------------------------------------------------- |#
+
+;; 特にコンスにおいて前実装に遅れをとっており、GC 時間の延長による速度遅延が +15.8% ほど。
+;; しかし、 `cl-yacc' を用いた際のコードの健全性をより高く保てるので、以降はこれらを採用する。
+
+
 
 (defun circled-num? (char)
   (let ((circled-1  (load-time-value (char->code #\①)))
@@ -36,12 +69,24 @@
   (declare (ignore pipe))
   (cons :string term))
 
-(defun make-lexer (token-list)
-  (lambda (&aux (list (pop@ token-list)))
-    (values (car list) (cdr list))))
+(defmacro make-lexer (token-list &optional (passthroughs nil passthroughs?))
+  (alexandria:with-gensyms (cons tok val)
+    `(lambda ()
+       (let* ((,cons (pop@ ,token-list))
+              (,tok (car ,cons))
+              (,val (cdr ,cons)))
+         ,(if passthroughs?
+              `(if (member ,tok ,passthroughs :test #'eq)
+                   (values :passthrough ,cons)
+                   (values ,tok ,val))
+              `(values ,tok ,val))))))
 
-(defun parse (parser tokens)
-  (yc:parse-with-lexer (make-lexer tokens) parser))
+(defmacro parse (parser tokens &key (passthroughs nil passthroughs?))
+  `(yc:parse-with-lexer
+    ,(if passthroughs?
+         `(make-lexer ,tokens ,passthroughs)
+         `(make-lexer ,tokens))
+    ,parser))
 
 
 ;;;; --------------
@@ -59,7 +104,7 @@
 
 (yc:define-parser apply-escape
   (:start-symbol applied)
-  (:terminals (:string :bs :pipe))
+  (:terminals (:passthrough :bs :pipe))
 
   (applied
    (tail          #'list)
@@ -71,12 +116,15 @@
   
   (token
    (escaped  (re-tokenize :string))
-   (:string  (re-tokenize :string))
-   (:pipe    (re-tokenize :pipe)))
+   (:pipe    (re-tokenize :pipe))
+   ps)
 
   (escaped (:bs term #'ignore-left))
+  (ps      (:bs :passthrough #'ignore-left)
+           :passthrough)
 
-  (term :pipe :string :bs))
+  (term :pipe :bs))
+
 
 ;; build-option-string
 
@@ -107,7 +155,8 @@
 
 (defun make-option-string (string)
   (let* ((tokenized (tokenize #'q-option-lexer string))
-         (escaped   (parse apply-escape tokenized))
+         (escaped   (parse apply-escape tokenized
+                           :passthroughs '(:string)))
          (built     (parse build-option-string escaped)))
     built))
 
@@ -140,6 +189,7 @@
                     number check-num)
         :collect (make-option-string string)))
 
+
 ;; make-opt-and-ans
 
 (defun make-opt-and-ans (tokens)
@@ -166,7 +216,7 @@
 
 (yc:define-parser split-questions
   (:start-symbol questions)
-  (:terminals (:Q. :opnum :answer :string))
+  (:terminals (:Q. :passthrough))
 
   (questions
    (question questions #'cons)
@@ -179,11 +229,7 @@
    (other others #'cons)
    (other #'list))
 
-  (other
-   (:opnum  (re-tokenize :opnum))
-   (:answer (re-tokenize :answer))
-   (:string (re-tokenize :string))))
-
+  (other :passthrough))
 
 (defun make-questions (questions)
   (loop :for q :in questions
@@ -196,7 +242,8 @@
 
 (defun parse-qstring (string)
   (let* ((tokenized (tokenize #'q-lexer string))
-         (questions (parse split-questions tokenized)))
+         (questions (parse split-questions tokenized
+                           :passthroughs '(:opnum :answer :string))))
     (make-questions questions)))
 
 
