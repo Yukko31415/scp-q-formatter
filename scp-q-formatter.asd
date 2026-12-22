@@ -8,7 +8,7 @@
   :in-order-to     ((test-op (test-op :scp-q-formatter+t)))
   :build-operation "program-op"
   :entry-point     "scp-q-formatter:main"
-  :depends-on      (:alexandria :cl-scheme-like-syntax :alexa)
+  :depends-on      (:alexandria :cl-scheme-like-syntax :alexa :yacc)
   :serial t
   :components
   ((:module "core"
