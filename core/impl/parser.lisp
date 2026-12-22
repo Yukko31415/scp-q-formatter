@@ -69,24 +69,25 @@
   (declare (ignore pipe))
   (cons :string term))
 
-(defmacro make-lexer (token-list &optional (passthroughs nil passthroughs?))
-  (alexandria:with-gensyms (cons tok val)
-    `(lambda ()
-       (let* ((,cons (pop@ ,token-list))
-              (,tok (car ,cons))
-              (,val (cdr ,cons)))
-         ,(if passthroughs?
-              `(if (member ,tok ,passthroughs :test #'eq)
-                   (values :passthrough ,cons)
-                   (values ,tok ,val))
-              `(values ,tok ,val))))))
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (defmacro make-lexer (token-list &optional (passthroughs nil passthroughs?))
+    (alexandria:with-gensyms (cons tok val)
+      `(lambda ()
+         (let* ((,cons (pop@ ,token-list))
+                (,tok (car ,cons))
+                (,val (cdr ,cons)))
+           ,(if passthroughs?
+                `(if (member ,tok ,passthroughs :test #'eq)
+                     (values :passthrough ,cons)
+                     (values ,tok ,val))
+                `(values ,tok ,val))))))
 
-(defmacro parse (parser tokens &key (passthroughs nil passthroughs?))
-  `(yc:parse-with-lexer
-    ,(if passthroughs?
-         `(make-lexer ,tokens ,passthroughs)
-         `(make-lexer ,tokens))
-    ,parser))
+  (defmacro parse (parser tokens &key (passthroughs nil passthroughs?))
+    `(yc:parse-with-lexer
+      ,(if passthroughs?
+           `(make-lexer ,tokens ,passthroughs)
+           `(make-lexer ,tokens))
+      ,parser)))
 
 
 ;;;; --------------
