@@ -1,8 +1,6 @@
 
 
-(uiop:define-package #:scp-q-formatter//package
-    (:use #:cl))
-(in-package #:scp-q-formatter//package)
+(cl:in-package #:scp-q-formatter//package)
 
 
 ;;;; ----
@@ -10,7 +8,7 @@
 
 (uiop:define-package scp-q-formatter//error.impl
     (:use cl-sls)
-  (:mix #:cl-sls #:uiop #:alexandria)
+  (:mix cl-sls uiop alexandria)
   (:export #:invalid-answer-number
 	   #:invalid-question-sentence
 	   #:question-parse-time-error

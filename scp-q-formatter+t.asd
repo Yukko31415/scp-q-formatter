@@ -13,4 +13,6 @@
     :components ((:file "package")
 		 (:file "main")))))
 
+(cl:defpackage #:scp-q-foematter+t//package (:use))
+
 

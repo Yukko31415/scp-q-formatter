@@ -1,9 +1,6 @@
 
 
-(uiop:define-package #:scp-q-foematter+t//package
-    (:use #:cl))
-(in-package #:scp-q-foematter+t//package)
-
+(cl:in-package #:scp-q-foematter+t//package)
 
 (uiop:define-package scp-q-formatter+t//main
     (:nicknames scp-q-formatter+t)
