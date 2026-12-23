@@ -1,5 +1,5 @@
 
-(in-package scp-q-formatter//class.impl)
+(cl:in-package scp-q-formatter//class.impl)
 
 
 #| ------------------------------------------ |#

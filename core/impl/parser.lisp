@@ -1,5 +1,5 @@
 
-(in-package scp-q-formatter//parser.impl)
+(cl:in-package scp-q-formatter//parser.impl)
 
 
 ;; パーサーの構造を手書きループ（v0.8.2）から `cl-yacc' を使ったものに変更

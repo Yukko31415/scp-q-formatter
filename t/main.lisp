@@ -1,11 +1,5 @@
 
-(in-package scp-q-formatter+t)
-
-
-
-
-
-
+(cl:in-package scp-q-formatter+t)
 
 (deftest test-all ()
   ;; Bind *PACKAGE* so that names of tests printed have package names,
