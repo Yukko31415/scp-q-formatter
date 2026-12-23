@@ -1,6 +1,4 @@
 
-
-
 (in-package scp-q-formatter//main)
 
 
@@ -43,7 +41,7 @@
   (let* ((pathname  (get-pathname-from-terminal)))
     (with-output-file (stream (make-new-pathname pathname)
 			      :if-does-not-exist :create)
-      (format-questions stream (input-string pathname))))
+      (time (format-questions stream (input-string pathname)))))
   (quit))
 
 

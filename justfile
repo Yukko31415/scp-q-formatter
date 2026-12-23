@@ -13,6 +13,7 @@ app := justfile_directory()
 make:
     ocicl install
     sbcl --non-interactive --no-userinit --no-sysinit \
+         --eval '(declaim (optimize (debug 0) (safety 0) (speed 3)))' \
          --eval '(require :asdf)' \
          --eval '(asdf:initialize-source-registry \
                    (list :source-registry (list :directory #P"{{ app }}") :inherit-configuration))' \
